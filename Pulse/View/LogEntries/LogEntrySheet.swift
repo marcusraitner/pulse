@@ -129,6 +129,7 @@ struct LogEntrySheet: View {
     /// The coordinate text stands in as address until reverse geocoding returns;
     /// a newer tap cancels the lookup of an older one.
     private func selectLocation(at coordinate: CLLocationCoordinate2D) {
+        ignorePendingCurrentLocation()
         let picked = MomentLocation(coordinate: coordinate)
         location = MomentLocation(coordinate: coordinate, address: picked.formattedCoordinate)
 
@@ -145,8 +146,15 @@ struct LogEntrySheet: View {
     }
 
     private func removeLocation() {
+        ignorePendingCurrentLocation()
         geocodeTask?.cancel()
         location = nil
+    }
+
+    /// A current-location fix can arrive seconds later; once the user picked or
+    /// removed a location by hand, that late fix must not overwrite their choice.
+    private func ignorePendingCurrentLocation() {
+        locationManager.setItem = { _ in }
     }
 
     private static func region(around coordinate: CLLocationCoordinate2D) -> MKCoordinateRegion {
