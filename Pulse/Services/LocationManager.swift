@@ -82,7 +82,15 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         self.authorizationStatus = manager.authorizationStatus
         switch locationManager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
-            locationManager.requestLocation()
+            // This callback also fires when the manager is created. Only continue a request
+            // the user started (e.g. one waiting for the permission prompt), so GPS never
+            // runs just because a moment was opened.
+            if isLocating {
+                locationManager.requestLocation()
+            }
+        case .notDetermined:
+            // still waiting for the user's answer to the permission prompt
+            break
         default:
             // permission denied or restricted: no fix will come
             isLocating = false
