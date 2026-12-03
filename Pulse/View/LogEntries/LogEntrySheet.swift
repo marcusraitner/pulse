@@ -155,6 +155,7 @@ struct LogEntrySheet: View {
     /// removed a location by hand, that late fix must not overwrite their choice.
     private func ignorePendingCurrentLocation() {
         locationManager.setItem = { _ in }
+        locationManager.cancelLocationRequest()
     }
 
     private static func region(around coordinate: CLLocationCoordinate2D) -> MKCoordinateRegion {
@@ -249,8 +250,14 @@ struct LogEntrySheet: View {
         }
 
         VStack(alignment: .leading, spacing: 12) {
-            Button("Use Current Location", systemImage: "location", action: useCurrentLocation)
-                .disabled(isLocationDenied)
+            HStack {
+                Button("Use Current Location", systemImage: "location", action: useCurrentLocation)
+                    .disabled(isLocationDenied)
+                // a fix can take seconds, show that it is on its way
+                if locationManager.isLocating {
+                    ProgressView()
+                }
+            }
             if location != nil {
                 Button(role: .destructive, action: removeLocation) {
                     // explicit red, otherwise the icon keeps the accent color (same as "Delete Moment")

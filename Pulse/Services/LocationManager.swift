@@ -34,7 +34,10 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
 
     /// The current CoreLocation authorisation status.
     var authorizationStatus: CLAuthorizationStatus
-    
+
+    /// `true` from `requestLocation()` until the fix is geocoded, fails or is cancelled.
+    private(set) var isLocating = false
+
     override init() {
         self.authorizationStatus = locationManager.authorizationStatus
         super.init()
@@ -46,14 +49,22 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
     func requestLocation() {
         switch locationManager.authorizationStatus {
         case .notDetermined:
+            isLocating = true
             locationManager.requestWhenInUseAuthorization()
         case .authorizedWhenInUse, .authorizedAlways:
+            isLocating = true
             locationManager.requestLocation()
         default:
             break
         }
     }
-    
+
+    /// Cancels a pending one-shot request, e.g. once the user picked a location by hand.
+    func cancelLocationRequest() {
+        locationManager.stopUpdatingLocation()
+        isLocating = false
+    }
+
     /// Reverse-geocodes `coordinate` into a single-line address, or `nil` if none is found.
     func address(for coordinate: CLLocationCoordinate2D) async -> String? {
         let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
@@ -73,17 +84,19 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
         case .authorizedWhenInUse, .authorizedAlways:
             locationManager.requestLocation()
         default:
-            break
+            // permission denied or restricted: no fix will come
+            isLocating = false
         }
     }
-    
+
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         location = locations.first
-        
+
         guard let location = location else { return }
-        
+
         Task { [weak self] in
             guard let self else { return }
+            defer { isLocating = false }
             do {
                 guard let request = MKReverseGeocodingRequest(location: location) else { return }
                 let items = try await request.mapItems
@@ -95,6 +108,7 @@ class LocationManager: NSObject, CLLocationManagerDelegate {
     }
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        isLocating = false
         logger.error("\(error.localizedDescription)")
     }
 }
