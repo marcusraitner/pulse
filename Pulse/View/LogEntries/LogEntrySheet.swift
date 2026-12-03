@@ -126,12 +126,12 @@ struct LogEntrySheet: View {
     }
 
     /// Sets the location to a coordinate the user tapped on the map.
-    /// The coordinate text stands in as address until reverse geocoding returns;
-    /// a newer tap cancels the lookup of an older one.
+    /// The address stays `nil` until reverse geocoding returns, so saving early never
+    /// persists placeholder text; the UI shows the coordinate meanwhile.
+    /// A newer tap cancels the lookup of an older one.
     private func selectLocation(at coordinate: CLLocationCoordinate2D) {
         ignorePendingCurrentLocation()
-        let picked = MomentLocation(coordinate: coordinate)
-        location = MomentLocation(coordinate: coordinate, address: picked.formattedCoordinate)
+        location = MomentLocation(coordinate: coordinate)
 
         geocodeTask?.cancel()
         geocodeTask = Task {
@@ -356,7 +356,8 @@ struct LogEntrySheet: View {
                     } else if isEntryEditable {
                         editableLocation
                     } else {
-                        if let location, let address = location.address {
+                        if let location {
+                            let address = location.address ?? location.formattedCoordinate
                             Label(address, systemImage: "location.circle.fill")
                                 .labelStyle(.titleAndIcon)
 
