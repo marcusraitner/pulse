@@ -376,7 +376,8 @@ struct LogEntrySheet: View {
             }
             .headerProminence(.standard)
             .onChange(of: storeLocations) {
-                if storeLocations {
+                // keep a location picked earlier when the toggle is switched off and on again
+                if storeLocations && location == nil {
                     useCurrentLocation()
                 }
             }
