@@ -62,22 +62,16 @@ Fragen oder Wünsche? Pulse wird aktiv weiterentwickelt – dein Feedback fließ
 ```
 *(ca. 1.860 Zeichen — bewusst kompakt; Versionshinweise wie „Neu in 2.2" gehören in „Was ist neu", nicht in die Beschreibung.)*
 
-### Was ist neu in 2.6 (max. 4.000 Zeichen)
+### Was ist neu in 2.7 (max. 4.000 Zeichen)
 ```
-Version 2.6 verbindet Pulse auf Wunsch mit Apple Health.
+Version 2.7: Den Ort eines Moments änderst du jetzt auch nachträglich.
 
-STIMMUNG IN APPLE HEALTH
-Jeder neue oder bearbeitete Moment kann als Gemütszustand in der Health-App erscheinen – deine Bewertung von −2 bis +2 wird dort zur Stimmung. Löschst du einen Moment, verschwindet auch sein Eintrag in Health.
+ORT BEARBEITEN
+Öffne einen Moment und tippe auf die Karte, um einen Ort festzulegen oder zu verschieben. Die Nadel bleibt genau dort, wo du getippt hast. Die Adresse erscheint, sobald sie gefunden ist – bis dahin siehst du die Koordinaten.
 
-REFLEXION ALS MINUTEN DER ACHTSAMKEIT
-Die Zeit, die du mit geöffneter App in deiner Morgen- und Abendbilanz verbringst, kann als Minuten der Achtsamkeit gespeichert werden – ab einer Minute, höchstens 30 Minuten pro Sitzung.
-
-Beides schaltest du unabhängig voneinander unter Einstellungen > Allgemein ein; ab Werk ist beides aus. Pulse schreibt nur in Health und liest nichts daraus.
-
-KLEINERES
-Die Tastatur in der Tagesbilanz schließt du jetzt einfach durch Wischen. Und wenn du aus der Bilanz heraus einen Moment öffnest, bleibt dein noch nicht gespeicherter Text erhalten.
+„Aktuellen Ort verwenden“ übernimmt deinen jetzigen Standort, „Ort entfernen“ löscht den Ort wieder. So ergänzt du auch Momente, die du unterwegs ohne Ort festgehalten hast.
 ```
-*(ca. 870 Zeichen)*
+*(ca. 490 Zeichen)*
 
 ---
 
@@ -136,19 +130,13 @@ Questions or ideas? Pulse is actively developed — your feedback shapes the roa
 ```
 *(approx. 1,640 characters. Note: the German testimonial is deliberately omitted here — add an English review quote once the US storefront has ratings.)*
 
-### What's New in 2.6 (max. 4,000 characters)
+### What's New in 2.7 (max. 4,000 characters)
 ```
-Version 2.6 connects Pulse to Apple Health, if you like.
+Version 2.7 lets you change a moment's location after the fact.
 
-MOOD IN APPLE HEALTH
-Every new or edited moment can appear as State of Mind in the Health app — your rating from −2 to +2 becomes your mood there. Delete a moment, and its Health entry goes too.
+EDIT THE LOCATION
+Open a moment and tap the map to set or move its location. The pin stays exactly where you tapped. The address appears as soon as it's found — until then, you see the coordinates.
 
-REFLECTION AS MINDFUL MINUTES
-The time you spend on your morning and evening reflection with the app open can be saved as Mindful Minutes — from one minute up to 30 minutes per session.
-
-Turn each on separately under Settings > General; both are off by default. Pulse only writes to Health and never reads from it.
-
-SMALLER THINGS
-Swipe to dismiss the keyboard in the daily reflection. And when you open a moment from your reflection, the text you haven't saved yet stays put.
+“Use Current Location” picks up where you are now, and “Remove Location” clears it again. That way you can also add a place to moments you captured on the go without one.
 ```
-*(approx. 730 characters)*
+*(approx. 430 characters)*

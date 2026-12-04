@@ -611,7 +611,7 @@
           href="https://github.com/marcusraitner/pulse/releases"
           target="_blank"
           rel="noopener"
-          >✨ New in 2.6: Apple Health</a
+          >✨ New in 2.7: Edit locations</a
         >
         <a
           class="announcement-pill"
@@ -619,7 +619,7 @@
           href="https://github.com/marcusraitner/pulse/releases"
           target="_blank"
           rel="noopener"
-          >✨ Neu in 2.6: Apple Health</a
+          >✨ Neu in 2.7: Orte bearbeiten</a
         >
         <a
           class="announcement-pill secondary"
@@ -815,8 +815,23 @@
       <div class="features">
         <div class="features-grid">
           <div class="feature-card new">
-            <span class="new-badge" data-lang="en">New in 2.6</span>
-            <span class="new-badge" data-lang="de">Neu in 2.6</span>
+            <span class="new-badge" data-lang="en">New in 2.7</span>
+            <span class="new-badge" data-lang="de">Neu in 2.7</span>
+            <span class="feature-icon">📍</span>
+            <h3 data-lang="en">Location Tagging</h3>
+            <h3 data-lang="de">Ortsmarkierung</h3>
+            <p data-lang="en">
+              Optionally tag your location when logging a moment — or set it
+              later with a tap on the map. Discover how places affect your mood
+              over time.
+            </p>
+            <p data-lang="de">
+              Füge optional einen Ort hinzu — beim Erfassen oder später per Tipp
+              auf die Karte. Entdecke, wie Orte deine Stimmung beeinflussen.
+            </p>
+          </div>
+
+          <div class="feature-card">
             <span class="feature-icon">❤️</span>
             <h3 data-lang="en">Apple Health</h3>
             <h3 data-lang="de">Apple Health</h3>
@@ -1024,20 +1039,6 @@
           </div>
 
           <div class="feature-card">
-            <span class="feature-icon">📍</span>
-            <h3 data-lang="en">Location Tagging</h3>
-            <h3 data-lang="de">Ortsmarkierung</h3>
-            <p data-lang="en">
-              Optionally tag your location when logging a moment. Discover how
-              places affect your mood over time.
-            </p>
-            <p data-lang="de">
-              Füge optional einen Ort hinzu. Entdecke, wie Orte deine Stimmung
-              beeinflussen.
-            </p>
-          </div>
-
-          <div class="feature-card">
             <span class="feature-icon">☁️</span>
             <h3 data-lang="en">iCloud Sync</h3>
             <h3 data-lang="de">iCloud-Synchronisation</h3>
@@ -1173,7 +1174,7 @@
       <!-- English -->
       <div class="policy-box" data-lang="en">
         <h2>Privacy Policy</h2>
-        <p class="policy-date">Last updated: October 2026</p>
+        <p class="policy-date">Last updated: December 2026</p>
 
         <h3>1. Overview</h3>
         <p>
@@ -1221,10 +1222,13 @@
 
         <h3>5. Location Data</h3>
         <p>
-          Pulse can optionally tag a location to a journal entry. This requires
-          your permission and is entirely opt-in per entry. Location data is
-          stored only on your device and in your personal iCloud — never on our
-          servers.
+          Pulse can optionally add a location to a journal entry: either your
+          current position, which requires your permission to use location
+          services, or a place you pick on the map. This is entirely opt-in per
+          entry. To show the map and the address of a location, Pulse uses
+          Apple Maps, which receives the coordinates for this purpose; Apple's
+          Privacy Policy applies. Location data is stored only on your device
+          and in your personal iCloud — never on our servers.
         </p>
 
         <h3>6. Apple Health (HealthKit)</h3>
@@ -1304,7 +1308,7 @@
       <!-- German -->
       <div class="policy-box" data-lang="de">
         <h2>Datenschutzerklärung</h2>
-        <p class="policy-date">Zuletzt aktualisiert: Oktober 2026</p>
+        <p class="policy-date">Zuletzt aktualisiert: Dezember 2026</p>
 
         <h3>1. Überblick</h3>
         <p>
@@ -1357,9 +1361,13 @@
         <h3>5. Standortdaten</h3>
         <p>
           Pulse kann optional einen Standort zu einem Tagebucheintrag
-          hinzufügen. Dies erfordert deine Genehmigung und ist vollständig
-          opt-in pro Eintrag. Standortdaten werden nur auf deinem Gerät und in
-          deiner persönlichen iCloud gespeichert — niemals auf unseren Servern.
+          hinzufügen: entweder deinen aktuellen Standort, wofür du die Nutzung
+          der Ortungsdienste erlauben musst, oder einen Ort, den du auf der
+          Karte auswählst. Dies ist vollständig opt-in pro Eintrag. Um die Karte
+          und die Adresse eines Orts anzuzeigen, nutzt Pulse Apple Karten, das
+          dafür die Koordinaten erhält; es gilt die Datenschutzrichtlinie von
+          Apple. Standortdaten werden nur auf deinem Gerät und in deiner
+          persönlichen iCloud gespeichert — niemals auf unseren Servern.
         </p>
 
         <h3>6. Apple Health (HealthKit)</h3>
