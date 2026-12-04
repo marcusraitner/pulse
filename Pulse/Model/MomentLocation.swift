@@ -22,8 +22,12 @@ nonisolated struct MomentLocation: Equatable {
     }
 
     /// Short coordinate text, used as address until (or if) reverse geocoding finds one.
+    /// Always uses a decimal point: with a decimal comma (e.g. German) the two numbers
+    /// and their separator would be indistinguishable.
     var formattedCoordinate: String {
-        let format = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(4))
+        let format = FloatingPointFormatStyle<Double>.number
+            .precision(.fractionLength(4))
+            .locale(Locale(identifier: "en_US_POSIX"))
         return "\(latitude.formatted(format)), \(longitude.formatted(format))"
     }
 }

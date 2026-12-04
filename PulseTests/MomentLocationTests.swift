@@ -38,6 +38,12 @@ struct MomentLocationTests {
         #expect(entry.address == nil)
     }
 
+    @Test("Coordinate text uses a decimal point and four decimals")
+    func formattedCoordinate() {
+        #expect(MomentLocation(latitude: 48.13719, longitude: 11.57562).formattedCoordinate == "48.1372, 11.5756")
+        #expect(MomentLocation(latitude: -33.8688, longitude: 151.2093).formattedCoordinate == "-33.8688, 151.2093")
+    }
+
     @Test("Setting nil clears coordinates and address")
     func clear() {
         let entry = makeEntry(latitude: 48.1, longitude: 11.5, address: "Munich")
