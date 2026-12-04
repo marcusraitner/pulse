@@ -119,9 +119,11 @@ struct LogEntrySheet: View {
         geocodeTask?.cancel()
         mapPosition = .region(Self.region(around: coordinate))
 
+        // no address stays nil (not a placeholder string) so nothing unlocalized is persisted;
+        // the UI shows the coordinate instead
         location = MomentLocation(
             coordinate: coordinate,
-            address: item.addressRepresentations?.fullAddress(includingRegion: false, singleLine: true) ?? "Unknown"
+            address: item.addressRepresentations?.fullAddress(includingRegion: false, singleLine: true)
         )
     }
 
