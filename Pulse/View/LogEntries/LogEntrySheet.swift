@@ -137,7 +137,12 @@ struct LogEntrySheet: View {
 
         geocodeTask?.cancel()
         geocodeTask = Task {
-            guard let address = await locationManager.address(for: coordinate), !Task.isCancelled else { return }
+            // wait until the user stops adjusting the pin, so quick taps don't each
+            // send a request and run into MapKit's geocoding rate limit
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled,
+                  let address = await locationManager.address(for: coordinate),
+                  !Task.isCancelled else { return }
             location?.address = address
         }
     }
