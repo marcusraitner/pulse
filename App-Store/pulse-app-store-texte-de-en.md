@@ -62,16 +62,15 @@ Fragen oder Wünsche? Pulse wird aktiv weiterentwickelt – dein Feedback fließ
 ```
 *(ca. 1.860 Zeichen — bewusst kompakt; Versionshinweise wie „Neu in 2.2" gehören in „Was ist neu", nicht in die Beschreibung.)*
 
-### Was ist neu in 2.7 (max. 4.000 Zeichen)
+### Was ist neu in 2.7.1 (max. 4.000 Zeichen)
 ```
-Version 2.7: Den Ort eines Moments änderst du jetzt auch nachträglich.
+Version 2.7.1 behebt zwei Fehler beim Export.
 
-ORT BEARBEITEN
-Öffne einen Moment und tippe auf die Karte, um einen Ort festzulegen oder zu verschieben. Die Nadel bleibt genau dort, wo du getippt hast. Die Adresse erscheint, sobald sie gefunden ist – bis dahin siehst du die Koordinaten.
+• Du kannst deine Daten jetzt auch exportieren, wenn du keine Tags angelegt hast. Bisher war der Button in diesem Fall ausgegraut.
 
-„Aktuellen Ort verwenden“ übernimmt deinen jetzigen Standort, „Ort entfernen“ löscht den Ort wieder. So ergänzt du auch Momente, die du unterwegs ohne Ort festgehalten hast.
+• Momente ohne Tag fehlen nicht mehr im Export, wenn ein Tag durch den iCloud-Abgleich doppelt vorhanden ist.
 ```
-*(ca. 490 Zeichen)*
+*(ca. 290 Zeichen)*
 
 ---
 
@@ -130,13 +129,12 @@ Questions or ideas? Pulse is actively developed — your feedback shapes the roa
 ```
 *(approx. 1,640 characters. Note: the German testimonial is deliberately omitted here — add an English review quote once the US storefront has ratings.)*
 
-### What's New in 2.7 (max. 4,000 characters)
+### What's New in 2.7.1 (max. 4,000 characters)
 ```
-Version 2.7 lets you change a moment's location after the fact.
+Version 2.7.1 fixes two export bugs.
 
-EDIT THE LOCATION
-Open a moment and tap the map to set or move its location. The pin stays exactly where you tapped. The address appears as soon as it's found — until then, you see the coordinates.
+• You can now export your data even if you haven't created any tags. Until now, the button was grayed out in that case.
 
-“Use Current Location” picks up where you are now, and “Remove Location” clears it again. That way you can also add a place to moments you captured on the go without one.
+• Moments without a tag are no longer missing from the export when iCloud sync has left you with a duplicate tag.
 ```
-*(approx. 430 characters)*
+*(approx. 270 characters)*

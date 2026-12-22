@@ -56,8 +56,8 @@ struct GeneralSettingsView: View {
                                   customFrom: exportStartDate, customTo: exportEndDate)
     }
     
-    private var exportTagsFilter: Set<String>? {
-        exportSelectedTags.count == allTags.count ? nil : exportSelectedTags
+    private var exportTagSelection: ExportTagSelection {
+        ExportTagSelection(selected: exportSelectedTags, tagNames: allTags.map(\.name))
     }
 
     private func toggleExportTag(_ tagName: String) {
@@ -110,7 +110,7 @@ struct GeneralSettingsView: View {
                 from: allEntries,
                 kpiTemplates: allKPIs,
                 dateRange: exportDateRange,
-                tags: exportTagsFilter
+                tags: exportTagSelection.filter
             )
             let encoder = JSONEncoder()
             encoder.dateEncodingStrategy = .iso8601
@@ -185,7 +185,7 @@ struct GeneralSettingsView: View {
                     Spacer()
                     
                     Button("Download", action: prepareExport)
-                    .disabled(exportSelectedTags.isEmpty)
+                    .disabled(!exportTagSelection.allowsExport)
                     .buttonStyle(.bordered)
                     .padding(.leading, 10)
                 }
