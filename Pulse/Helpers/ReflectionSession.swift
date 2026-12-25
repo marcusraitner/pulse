@@ -46,4 +46,9 @@ struct ReflectionSession {
                                      originalMorning: String, originalSummary: String) -> Bool {
         morning != originalMorning || summary != originalSummary
     }
+
+    /// `true` if saving would add, change or remove a metric value.
+    static func hasMetricChanges(entered: [UUID: String], stored: [UUID: Int]) -> Bool {
+        entered.compactMapValues { Int($0) } != stored
+    }
 }

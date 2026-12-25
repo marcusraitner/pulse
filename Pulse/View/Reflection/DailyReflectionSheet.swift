@@ -58,6 +58,26 @@ struct DailyReflectionSheet: View {
             set: { kpiValues[template.id] = $0 })
     }
     
+    /// The metric values recorded for this day, by template.
+    private var storedMetrics: [UUID : Int] {
+        var metrics: [UUID : Int] = [:]
+        for value in day.kpiValues ?? [] {
+            if let template = value.template {
+                metrics[template.id] = value.value
+            }
+        }
+        return metrics
+    }
+
+    /// `false` until the fields are loaded: before that, they are empty but nothing was entered.
+    private var hasChanges: Bool {
+        guard hasLoaded else { return false }
+        return ReflectionSession.hasReflectionChanges(
+            morning: morning, summary: reflection,
+            originalMorning: day.morning, originalSummary: day.summary)
+        || ReflectionSession.hasMetricChanges(entered: kpiValues, stored: storedMetrics)
+    }
+
     private func save() {
         day.summary = reflection
         day.morning = morning
@@ -201,9 +221,10 @@ struct DailyReflectionSheet: View {
                 }
             }
             ToolbarItem(placement: .cancellationAction) {
-                Button(role: .close) { dismiss() }
+                DiscardingCloseButton(hasChanges: hasChanges) { dismiss() }
             }
         }
+        .interactiveDismissDisabled(hasChanges)
         .onChange(of: scenePhase) { _, phase in
             // Only time with the app in the foreground counts as reflecting
             if phase == .active {
@@ -221,11 +242,7 @@ struct DailyReflectionSheet: View {
             morning = day.morning
             session.start(at: .now)
 
-            for value in day.kpiValues ?? [] {
-                if let template = value.template {
-                    kpiValues[template.id] = String(value.value)
-                }
-            }
+            kpiValues = storedMetrics.mapValues { String($0) }
 
             // Only auto-focus once the fields above are hydrated from `day`,
             // otherwise this would always see the empty initial state.
