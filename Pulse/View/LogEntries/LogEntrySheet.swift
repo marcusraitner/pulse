@@ -32,6 +32,7 @@ struct LogEntrySheet: View {
         }
         if let entry {
             _timestamp = State(initialValue: entry.timestamp)
+            _original = State(initialValue: MomentDraft(entry))
         } else {
             // this is an entry on a past day: we use hour and minute of now
             var dayComponents = Calendar.current.dateComponents([.year, .month, .day], from: day.date)
@@ -40,7 +41,9 @@ struct LogEntrySheet: View {
             dayComponents.minute = hourMinutes.minute
             
             // if no matching date is found (unlikely) we default to the timestamp of the day
-            _timestamp = State(initialValue: Calendar.current.date(from: dayComponents) ?? day.date)
+            let timestamp = Calendar.current.date(from: dayComponents) ?? day.date
+            _timestamp = State(initialValue: timestamp)
+            _original = State(initialValue: MomentDraft(log: "", score: 0, tags: [], timestamp: timestamp))
         }
         _entryTags = State(initialValue: .init(entry?.tags ?? []) )
         isModalPresented = isModal
@@ -56,16 +59,22 @@ struct LogEntrySheet: View {
     @State private var entryTags: Set = Set<String>()
     @State private var newTag: String = ""
     @State private var timestamp: Date = .now
+    // state, not a constant: a new moment's timestamp differs each time the parent runs `init`
+    @State private var original: MomentDraft
 
+    private var hasChanges: Bool {
+        MomentDraft(log: log, score: score, tags: entryTags, timestamp: timestamp,
+                    location: isEntryNew && !storeLocations ? nil : location) != original
+    }
     
     // Controlling Focus
     enum FocusedField {
-        case log, newTag, score, timestamp
+        case log, newTag, timestamp
     }
     
     @FocusState private var focusedField: FocusedField?
     
-    // used to manage validation; showing the validation message only if stepper was touched
+    // used to manage validation; showing the validation message only if the score was touched
     @State private var isNew = true
     @State private var isPresentingConfirm = false
     @State private var storeLocations: Bool = false
@@ -292,23 +301,12 @@ struct LogEntrySheet: View {
                             .font(.caption)
                             .foregroundStyle(!isNew && log.isEmpty ? .red : .clear)
                     }
-                    HStack(alignment: .top) {
-                        VStack(alignment: .leading) {
-                            Text("How are you feeling?")
-                            Text("Capture your mood on a scale from -2 (bad) to 2 (good)")
-                                .foregroundStyle(.secondary)
-                                .padding(.top, 2)
-                        }
-                        Spacer()
-                        VStack {
-                            ScoreLabelView(score: score, style: .outlined)
-                            Stepper("", value: $score, in: -2...2, step: 1)
-                                .labelsHidden()
-                                .padding(.top, 4)
-                                .focused($focusedField, equals: .score)
-                        }
-                        .padding(.leading)
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("How are you feeling?")
+                            .accessibilityHidden(true) // the picker carries it as its label
+                        ScorePicker(score: $score)
                     }
+                    .padding(.vertical, 4)
                 } else {
                     HStack (alignment: .top) {
                         Text(log)
@@ -396,11 +394,14 @@ struct LogEntrySheet: View {
                 }
             }
             
-            Section {
-                HStack {
-                    Spacer()
-                    if isEntryEditable {
+            if let entry, isEntryEditable {
+                Section {
+                    HStack {
+                        Spacer()
                         Button(role: .destructive) {
+                            // with the keyboard up, closing the dialog scrolls the form back to the
+                            // cursor; this row disappears and "Delete" would never run
+                            focusedField = nil
                             isPresentingConfirm = true
                         } label: {
                             Label("Delete Moment", systemImage: "trash")
@@ -412,23 +413,21 @@ struct LogEntrySheet: View {
                                             isPresented: $isPresentingConfirm,
                                             titleVisibility: .visible) {
                             Button("Delete", role: .destructive) {
-                                if let entry {
-                                    // read before deleting; the model is unusable afterwards
-                                    let id = entry.id
-                                    context.delete(entry)
-                                    context.saveOrLog("Failure saving deleted entry", logger: logger)
-                                    HealthMoodLogger.delete(id: id)
-                                    dismiss()
-                                }
+                                // read before deleting; the model is unusable afterwards
+                                let id = entry.id
+                                context.delete(entry)
+                                context.saveOrLog("Failure saving deleted entry", logger: logger)
+                                HealthMoodLogger.delete(id: id)
+                                dismiss()
                             }
                         } message: {
                             Text("This will delete the moment permanently and cannot be undone.")
-                          }
+                        }
+                        Spacer()
                     }
-                    Spacer()
                 }
+                .listRowBackground(Color.clear)
             }
-            .listRowBackground(Color.clear)
         }
         .onChange(of: score) {
             isNew = false
@@ -446,12 +445,15 @@ struct LogEntrySheet: View {
                 }
                 .disabled(log.isEmpty)
             }
-            if isModalPresented {
+            // when pushed, it replaces the back button as soon as there is something to lose
+            if isModalPresented || hasChanges {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(role: .close) { dismiss() }
+                    DiscardingCloseButton(hasChanges: hasChanges) { dismiss() }
                 }
             }
         }
+        .navigationBarBackButtonHidden(hasChanges)
+        .interactiveDismissDisabled(hasChanges)
     }
 }
 
